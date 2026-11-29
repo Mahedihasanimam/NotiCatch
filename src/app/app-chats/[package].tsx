@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { maybeShowInterstitial } from '@/lib/ads';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -169,6 +170,7 @@ export default function AppChatsScreen() {
   const hasConversations = appConversations.length > 0;
 
   const openThread = (c: Conversation) => {
+    maybeShowInterstitial();
     router.push({
       pathname: '/chat/thread' as any,
       params: {
@@ -181,6 +183,7 @@ export default function AppChatsScreen() {
 
   const openNotificationDetail = (n: NotificationRecord) => {
     // Navigate to Details page (Image 2)
+    maybeShowInterstitial();
     router.push({
       pathname: '/chat/thread' as any,
       params: {

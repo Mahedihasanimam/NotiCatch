@@ -1,8 +1,8 @@
 # NotiCatch Privacy Policy
-_Last updated: 12 November 2026 — Effective for NotiCatch by Team Risk Made_
+_Last updated: 29 November 2026 — Effective for NotiCatch by Team Risk Made_
 
 **1. Summary.**
-NotiCatch ("we", "our", or "the app"), developed by Team Risk Made, is a notification history and deleted message recovery utility for Android. We respect your privacy: **the notifications and messages NotiCatch captures never leave your device.** They are not uploaded, synced, or sent to us or anyone else. The app shows no advertisements, contains no analytics or tracking SDKs, and we operate no servers of our own. The app does have internet access (`android.permission.INTERNET`), used only for subscription verification and update checks, as described in Section 5.
+NotiCatch ("we", "our", or "the app"), developed by Team Risk Made, is a notification history and deleted message recovery utility for Android. We respect your privacy: **the notifications and messages NotiCatch captures never leave your device.** They are not uploaded, synced, or sent to us or anyone else. The free version shows ads served by Google AdMob; VIP subscribers see no ads. We operate no servers of our own. The app has internet access (`android.permission.INTERNET`), used only for advertising, subscription verification and update checks, as described in Section 5. No ad network ever receives your notification content.
 
 **2. Data Accessed & Notification Listener Service.**
 When you explicitly grant Notification Access (`android.permission.BIND_NOTIFICATION_LISTENER_SERVICE`) in Android settings, NotiCatch receives notification payloads posted by other apps on your device. This includes:
@@ -29,6 +29,7 @@ The collected notification data is processed solely for the following user-facin
 **5. Internet Use and Third-Party Services.**
 NotiCatch never transmits captured notification content. Internet access is used only for:
 
+- **Advertising (free version).** Ads are served by the **Google Mobile Ads SDK (Google AdMob)**. Google may collect your device's advertising ID (`com.google.android.gms.permission.AD_ID`), IP address, device and app information, and ad interactions in order to serve, measure and, where you allow it, personalise ads. Users in the EEA, UK, Switzerland and applicable US states are asked for their choice through Google's consent message before any ad is requested, and can change it at any time in **Settings → Ad privacy choices**. You can reset or delete your advertising ID in Android settings. Ads are never shown to VIP subscribers. See how Google uses data: https://policies.google.com/technologies/partner-sites
 - **Subscriptions (VIP).** Payments are processed by **Google Play Billing**. Subscription status is verified through **RevenueCat** (RevenueCat, Inc.), which receives an anonymous app-generated user ID, purchase/receipt details, app version and basic device information (such as OS version, country/store and IP address). RevenueCat never receives notification content. See RevenueCat's privacy policy: https://www.revenuecat.com/privacy
 - **Update checks.** The app asks **Google Play** (In-App Updates) whether a newer version exists, and may download a small public version file from **GitHub** (`raw.githubusercontent.com`) containing release notes. No identifiers are sent, but GitHub, like any web server, receives your IP address and standard request information.
 

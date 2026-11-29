@@ -2,7 +2,7 @@
 
 **NotiCatch** (by **Team Risk Made**) is a high-performance, privacy-first Android application designed to automatically capture, organize, and safeguard your incoming notifications. It allows you to search historical notifications, recover sender-deleted messages, view attached media (photos & voice notes), and seamlessly jump directly into original conversations and emails with a single tap.
 
-All captured notifications remain **on your device** in a private local SQLite database and are never uploaded. The app contains no advertising or analytics SDKs. Internet access is used only for subscription verification (Google Play Billing + RevenueCat) and update checks (Google Play In-App Updates, with a version file on GitHub as fallback).
+All captured notifications remain **on your device** in a private local SQLite database and are never uploaded. The free version shows Google AdMob ads (banner + paced interstitials, with UMP consent); VIP subscribers see none. Internet access is used only for ads, subscription verification (Google Play Billing + RevenueCat) and update checks (Google Play In-App Updates, with a version file on GitHub as fallback).
 
 ---
 

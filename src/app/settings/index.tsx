@@ -7,6 +7,7 @@ import { showAppConfirm, showAppToast } from '@/components/CustomDialog';
 import { PressableBounce } from '@/components/PressableBounce';
 import { Text } from '@/components/ui';
 import { configureCapture, deleteNotifications, getReliabilityStatus, openAccessSettings, openAppSettings, queryNotifications } from '@/data/repository';
+import { showAdPrivacyOptions, useAds } from '@/lib/ads';
 import { CURRENT_APP_VERSION, checkForUpdate, openPlayStore, useUpdateModal } from '@/lib/appUpdate';
 import { useAccess } from '@/store/access';
 import { useDataVersion } from '@/store/dataVersion';
@@ -21,6 +22,7 @@ export default function SettingsIndexScreen() {
   const statusBarNotification = useSettings((s) => s.statusBarNotification);
   const notifyOnDeleted = useSettings((s) => s.notifyOnDeleted);
   const updateSettings = useSettings((s) => s.update);
+  const adPrivacyRequired = useAds((s) => s.privacyOptionsRequired);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [batteryRestricted, setBatteryRestricted] = useState(false);
 
@@ -499,6 +501,36 @@ export default function SettingsIndexScreen() {
             </View>
             <Ionicons name="chevron-forward" size={18} color="#7C8494" />
           </PressableBounce>
+
+          {/* Ad privacy choices (shown only where UMP requires it, e.g. EEA/UK) */}
+          {adPrivacyRequired ? (
+            <PressableBounce
+              scaleTo={0.98}
+              onPress={() => void showAdPrivacyOptions()}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingVertical: 16,
+                paddingHorizontal: 18,
+                borderBottomWidth: 1,
+                borderBottomColor: 'rgba(255,255,255,0.06)',
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+                <Ionicons name="options-outline" size={22} color="#0D9488" />
+                <View>
+                  <Text style={{ fontSize: 15.5, fontFamily: 'Manrope_600SemiBold', color: '#FFFFFF' }}>
+                    Ad privacy choices
+                  </Text>
+                  <Text style={{ fontSize: 12.5, color: '#7C8494', marginTop: 1 }}>
+                    Manage how ads are personalised
+                  </Text>
+                </View>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color="#7C8494" />
+            </PressableBounce>
+          ) : null}
 
           {/* Item 2: About NotiCatch */}
           <PressableBounce

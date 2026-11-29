@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { maybeShowInterstitial } from '@/lib/ads';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, RefreshControl, View } from 'react-native';
@@ -92,6 +93,7 @@ export function ChatsTab() {
       }
     } catch {}
 
+    maybeShowInterstitial();
     router.push({
       pathname: '/chat/thread' as any,
       params: {

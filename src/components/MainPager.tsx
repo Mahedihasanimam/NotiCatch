@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AdBanner } from '@/components/AdBanner';
 import { ChatsTab } from '@/components/tabs/ChatsTab';
 import { NotificationsTab } from '@/components/tabs/NotificationsTab';
 import { MoreTab } from '@/components/tabs/MoreTab';
@@ -125,6 +126,9 @@ export function MainPager({ initialTab = 0 }: Props) {
           <MoreTab />
         </View>
       </ScrollView>
+
+      {/* Anchored banner above the tab bar (free users only; renders nothing otherwise) */}
+      <AdBanner />
 
       {/* 2. Custom Minimalist Bottom Navigation Bar */}
       <View

@@ -14,6 +14,7 @@ import { clearDemoData } from '@/data/demoData';
 import { requestNotificationPermission } from '@/data/repository';
 import { startAppStateHandling, startNativeSync, startSecureScreenSync, runRetentionCleanup } from '@/data/lifecycle';
 import { initPurchases } from '@/lib/purchases';
+import { initAds } from '@/lib/ads';
 import { useAccess } from '@/store/access';
 import { startChangeBridge } from '@/store/dataVersion';
 import { useSecurity } from '@/store/security';
@@ -58,6 +59,13 @@ function Shell() {
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
+
+  // Ads: start only after onboarding (so the consent form never interrupts first-run setup)
+  // and the lock screen is cleared. VIP users skip init entirely.
+  const isPro = useSettings((s) => s.isPro);
+  useEffect(() => {
+    if (ready && onboarded && !locked && nativeAvailable && !isPro) void initAds();
+  }, [ready, onboarded, locked, nativeAvailable, isPro]);
 
   if (!ready) return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
 

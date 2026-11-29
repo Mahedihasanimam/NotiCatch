@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { maybeShowInterstitial } from '@/lib/ads';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {
@@ -204,6 +205,7 @@ export function NotificationsTab() {
 
     const isChat = isChatMessage(item);
 
+    maybeShowInterstitial();
     if (isChat && item.title) {
       router.push({
         pathname: '/chat/thread' as any,

@@ -1,5 +1,8 @@
 import type { ExpoConfig } from 'expo/config';
 
+// AdMob App ID for com.mehedi.noticatch.app ("NotiCatch: Deleted Messages").
+const ADMOB_ANDROID_APP_ID = 'ca-app-pub-9776379170977897~2368758329';
+
 const config: ExpoConfig = {
   name: 'NotiCatch',
   slug: 'noticatch',
@@ -55,9 +58,21 @@ const config: ExpoConfig = {
             '-keep class com.revenuecat.purchases.** { *; }',
             '-keep class expo.modules.keepsake.** { *; }',
             '-keep class com.google.android.play.core.** { *; }',
+            '-keep class com.google.android.gms.ads.** { *; }',
           ].join('\n'),
           useLegacyPackaging: false,
         },
+      },
+    ],
+    [
+      'react-native-google-mobile-ads',
+      {
+        // AdMob → Apps → NotiCatch → App settings → App ID (note the "~", not "/").
+        androidAppId: process.env.ADMOB_ANDROID_APP_ID ?? ADMOB_ANDROID_APP_ID,
+        // Don't let the SDK collect anything before UMP consent is gathered.
+        delayAppMeasurementInit: true,
+        optimizeInitialization: true,
+        optimizeAdLoading: true,
       },
     ],
     // Play Console: portrait lock must not make the screen feature "required" (blocks tablets etc.).
