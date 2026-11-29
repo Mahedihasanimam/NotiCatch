@@ -13,6 +13,8 @@ import {
   purchaseSubscription,
   restoreSubscription,
 } from '@/lib/purchases';
+import { isAdFree, preloadRewarded, rewardedOfferAvailable, useAds, watchAdForAdFree } from '@/lib/ads';
+import { AD_FREE_HOURS } from '@/lib/ads/config';
 import { useSettings } from '@/store/settings';
 
 interface Props {
@@ -32,6 +34,38 @@ export function PremiumModal({ visible, onClose }: Props) {
   const [restoring, setRestoring] = useState(false);
   const [pkg, setPkg] = useState<PurchasesPackage | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const adFreeUntil = useSettings((s) => s.adFreeUntil);
+  const rewardedLoaded = useAds((s) => s.rewardedLoaded);
+  const [watchingAd, setWatchingAd] = useState(false);
+
+  useEffect(() => {
+    if (visible) preloadRewarded();
+  }, [visible]);
+
+  const handleWatchAd = async () => {
+    if (watchingAd) return;
+    setWatchingAd(true);
+    try {
+      const res = await watchAdForAdFree();
+      if (res === 'earned') {
+        showAppToast(`🎉 Ads removed for ${AD_FREE_HOURS} hours. Enjoy!`, 'success');
+        setTimeout(onClose, 600);
+      } else if (res === 'dismissed') {
+        showAppToast(`Watch the full ad to unlock ${AD_FREE_HOURS} hours without ads.`, 'info');
+      } else {
+        showAppToast('No ad available right now. Please try again in a minute.', 'info');
+      }
+    } finally {
+      setWatchingAd(false);
+    }
+  };
+
+  const adFreeActive = isAdFree(adFreeUntil);
+  const adFreeUntilText = new Date(adFreeUntil).toLocaleString([], {
+    weekday: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
 
   useEffect(() => {
     if (!visible) return;
@@ -438,6 +472,46 @@ export function PremiumModal({ visible, onClose }: Props) {
               </Text>
             </View>
           </PressableBounce>
+
+          {/* Free alternative: one rewarded ad → AD_FREE_HOURS without banners/interstitials */}
+          {!isPro && rewardedOfferAvailable() ? (
+            adFreeActive ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12 }}>
+                <Ionicons name="checkmark-circle" size={16} color={BRAND_TEAL_VIBRANT} />
+                <Text style={{ fontSize: 12.5, fontFamily: 'Manrope_600SemiBold', color: '#8AC4C9' }}>
+                  Ad-free until {adFreeUntilText}
+                </Text>
+              </View>
+            ) : (
+              <PressableBounce
+                onPress={() => void handleWatchAd()}
+                disabled={watchingAd}
+                scaleTo={0.97}
+                style={{
+                  width: '100%',
+                  minHeight: 44,
+                  marginTop: 10,
+                  borderRadius: 22,
+                  borderWidth: 1,
+                  borderColor: 'rgba(13, 148, 136, 0.55)',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  opacity: watchingAd ? 0.7 : 1,
+                }}
+              >
+                {watchingAd || !rewardedLoaded ? (
+                  <ActivityIndicator color={BRAND_TEAL_VIBRANT} size="small" />
+                ) : (
+                  <Ionicons name="play-circle-outline" size={18} color={BRAND_TEAL_VIBRANT} />
+                )}
+                <Text style={{ color: '#FFFFFF', fontFamily: 'Manrope_700Bold', fontSize: 13.5 }}>
+                  Watch a short ad · {AD_FREE_HOURS} hours ad-free
+                </Text>
+              </PressableBounce>
+            )
+          ) : null}
 
           <Text
             style={{

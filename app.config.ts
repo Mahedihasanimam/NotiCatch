@@ -59,6 +59,10 @@ const config: ExpoConfig = {
             '-keep class expo.modules.keepsake.** { *; }',
             '-keep class com.google.android.play.core.** { *; }',
             '-keep class com.google.android.gms.ads.** { *; }',
+            // The ads SDK pulls in WorkManager 2.7 → Room 2.2.5, whose consumer rule doesn't keep the
+            // no-arg constructor. R8 full mode strips it and Room's reflective newInstance() of
+            // WorkDatabase_Impl crashes the app at launch (androidx.startup.InitializationProvider).
+            '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
           ].join('\n'),
           useLegacyPackaging: false,
         },

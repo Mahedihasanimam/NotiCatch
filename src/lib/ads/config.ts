@@ -11,6 +11,7 @@ import { TestIds } from 'react-native-google-mobile-ads';
 const PRODUCTION_UNITS = {
   banner: 'ca-app-pub-9776379170977897/2612300903', // "NotiCatch Home Banner"
   interstitial: 'ca-app-pub-9776379170977897/1393366818', // "NotiCatch Detail Interstitial"
+  rewarded: 'ca-app-pub-9776379170977897/3223509148', // "NotiCatch Ad-free Reward"
 };
 
 const isPlaceholder = (id: string) => id.includes('XXXX');
@@ -19,7 +20,18 @@ export const AD_UNITS = {
   banner: __DEV__ || isPlaceholder(PRODUCTION_UNITS.banner) ? TestIds.ADAPTIVE_BANNER : PRODUCTION_UNITS.banner,
   interstitial:
     __DEV__ || isPlaceholder(PRODUCTION_UNITS.interstitial) ? TestIds.INTERSTITIAL : PRODUCTION_UNITS.interstitial,
+  rewarded: __DEV__ || isPlaceholder(PRODUCTION_UNITS.rewarded) ? TestIds.REWARDED : PRODUCTION_UNITS.rewarded,
 };
+
+/**
+ * The "watch an ad → ad-free" offer is hidden in release builds until a real rewarded unit exists,
+ * so production users are never shown Google's test ads.
+ */
+export const REWARDED_ENABLED = __DEV__ || !isPlaceholder(PRODUCTION_UNITS.rewarded);
+
+/** How long one rewarded view keeps banners and interstitials away. */
+export const AD_FREE_HOURS = 6;
+export const AD_FREE_DURATION_MS = AD_FREE_HOURS * 60 * 60_000;
 
 /** Interstitial pacing — deliberately conservative to protect retention and ratings. */
 export const INTERSTITIAL_RULES = {

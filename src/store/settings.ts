@@ -22,6 +22,8 @@ export interface SettingsData {
   secureScreen: boolean;
   isPro: boolean;
   trialStartedAt: number | null;
+  /** Epoch ms until which ads are hidden (earned by watching a rewarded ad). 0 = not ad-free. */
+  adFreeUntil: number;
   statusBarNotification: boolean;
   notifyOnDeleted: boolean;
   pinnedConversations: string[];
@@ -53,6 +55,7 @@ export const DEFAULT_SETTINGS: SettingsData = {
   secureScreen: false,
   isPro: false,
   trialStartedAt: null,
+  adFreeUntil: 0,
   statusBarNotification: true,
   notifyOnDeleted: true,
   pinnedConversations: [],
@@ -115,7 +118,7 @@ export const useSettings = create<SettingsState>()(
         captureOngoing: s.captureOngoing, skipGroupSummary: s.skipGroupSummary, retentionDays: s.retentionDays,
         keepFavorites: s.keepFavorites, keepArchived: s.keepArchived, excludedPackages: s.excludedPackages,
         lockEnabled: s.lockEnabled, biometricEnabled: s.biometricEnabled, lockDelayMs: s.lockDelayMs,
-        secureScreen: s.secureScreen, isPro: s.isPro, trialStartedAt: s.trialStartedAt,
+        secureScreen: s.secureScreen, isPro: s.isPro, trialStartedAt: s.trialStartedAt, adFreeUntil: s.adFreeUntil,
         statusBarNotification: s.statusBarNotification,
         notifyOnDeleted: s.notifyOnDeleted,
         pinnedConversations: s.pinnedConversations,
